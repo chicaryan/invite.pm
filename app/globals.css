@@ -1,0 +1,62 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 93%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 93%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 93%;
+    --primary: 0 0% 93%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 93%;
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 0 0% 14%;
+    --accent-foreground: 0 0% 93%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 93%;
+    --border: 0 0% 12%;
+    --input: 0 0% 12%;
+    --ring: 0 0% 93%;
+    --radius: 0.375rem;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: hidden;
+  }
+  html { scroll-behavior: auto; }
+}
+
+@layer utilities {
+  .section-pad { @apply py-24 lg:py-32; }
+  .container-narrow { @apply max-w-3xl mx-auto px-6; }
+  .container-wide   { @apply max-w-5xl  mx-auto px-6; }
+
+  .label {
+    @apply text-xs font-medium text-muted-foreground uppercase tracking-widest;
+  }
+  .divider { @apply border-t border-border; }
+
+  /* single accent color: a very subtle warm white */
+  .accent-text { @apply text-white; }
+
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+
+  #smooth-wrapper { overflow: hidden; }
+  #smooth-content  { will-change: transform; }
+
+  /* Ensure next/image fill works inside relative containers */
+  .img-fill { position: relative; overflow: hidden; }
+}
